@@ -21,9 +21,10 @@ This was an interesting chall, shame I only just managed to revisit and type up 
 </p>
 </font>
 
-```python
-## chall.py (abridged version)
+<details open markdown="1">
+<summary><code>chall.py</code> (abridged version)</summary>
 
+```python
 from Crypto.Util.number import getPrime, bytes_to_long
 
 FLAG = open("flag.txt", "rb").read()
@@ -77,11 +78,11 @@ print(f"p={p}") # p=...
 print(f"Share_1={shares[0]}") # Share_1=(1, ...)
 ```
 
+</details>
+
 <details>
 <summary>Full <code>chall.py</code> with parameters</summary>
 {% highlight python %}
-## chall.py
-
 from Crypto.Util.number import getPrime, bytes_to_long
 
 FLAG = open("flag.txt", "rb").read()
@@ -159,15 +160,18 @@ In <code>create_shares</code>,
 </p>
 </font>
 
-```python
-# From chall.py
+<details open markdown="1">
+<summary>From <code>chall.py</code></summary>
 
+```python
 def create_shares(secret, threshold, num_shares, p):
     rng = RNG(secret, p)
     coefficients = [secret]
     for i in range(threshold - 1):
         coefficients.append(rng.next())
 ```
+
+</details>
 
 <font size="4">
 <p>

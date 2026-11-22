@@ -46,8 +46,10 @@ Annually, <a href="https://b01lers.com/">b01lers</a> runs their own <a href="htt
 <p></p>
 </center>
 
+<details open markdown="1">
+<summary><code>Hardcore.py</code></summary>
+
 ```python
-"""Hardcore.py"""
 import numpy as np
 from os import urandom
 import binascii
@@ -127,6 +129,8 @@ if __name__ == "__main__":
     main()
 ```
 
+</details>
+
 ## Part 1
 
 <font size="4">
@@ -172,8 +176,10 @@ Say we flipped the $k$-th bit of $r$ from $1$ to $0$ (denoted $r_{\neg k}$). The
 That is, we can determine $x_k$ by comparing $\left< r,x \right>$ and $\left< r,x_{\neg k} \right>$. If they are the same, then $x_k = 0$; otherwise, $x_k=1$. 
 </p>
 
+<details open>
+<summary><code>hardcore_sol.py</code></summary>
+
 {% highlight python %}
-"""hardcore_sol.py"""
 import numpy as np
 from pwn import *
 import hashlib
@@ -221,6 +227,8 @@ flag_binary = int(flag_binary, 2)
 print(long_to_bytes(flag_binary))
 """bctf{do_you_like_hardcore_chals}""" 
 {% endhighlight %}
+
+</details>
 </font>
 
   <p></p>
@@ -250,8 +258,10 @@ with 90% accuracy and sends you back the answer.
 One may naively think (like I did) that, since the accuracy is 90%, we can just send the same bitstring $x$ multiple times and take the majority; basically, we repeat Part 1 multiple times.
 </p>
 
+<details open>
+<summary><code>hardcore_sol.py</code></summary>
+
 {% highlight python %}
-"""hardcore_sol.py"""
 import numpy as np
 from pwn import *
 import hashlib
@@ -297,6 +307,8 @@ flag_binary = int(flag_binary, 2)
 print(long_to_bytes(flag_binary))
 {% endhighlight %}
 
+</details>
+
 <p>
 But then you'd realize that this solution does not work at all. Why?!?
 </p>
@@ -309,8 +321,10 @@ But then you'd realize that this solution does not work at all. Why?!?
 Upon inspecting the local variables in the code above, one should be able to realize that the outputs are deterministic as long as the input payload is fixed, the 'randomness' only comes from the input (and here, the input is the flag!). For example, <code>count</code> is always 0 or equal to <code>trial</code>. This is due to how random variable <code>chance</code> is computed in the <code>predictor</code>.
 </p>
 
+<details open>
+<summary>from <code>Hardcore.py</code></summary>
+
 {% highlight python %}
-"""from Hardcore.py"""
 def predictor(r, probability = 1):
     x_r = (r.copy() != digest_to_array(FLAG))
     np.random.seed(x_r)
@@ -322,6 +336,8 @@ def predictor(r, probability = 1):
         prediction = 1 - generate_hardcore(digest_to_array(FLAG), r)
     return int(prediction)
 {% endhighlight %}
+
+</details>
 
 <p>
 Note that <code>FLAG</code> is indeed fixed, so <code>x_r</code> is fixed as long as <code>r</code> is fixed, hence the randomness from the input only, and we cannot solve this problem by just replicating the solution from Part 1. Here, <code>x_r</code> is an array of boolean variables that we cannot predict as we do not know <code>FLAG</code>.
@@ -349,8 +365,10 @@ In short, a hardcore predicate is a secret bit that is hard to compute. But, thi
 </font>
 
 <font size="4">
+<details open>
+<summary><code>more_hardcore_sol.py</code></summary>
+
 {% highlight python %}
-"""more_hardcore_sol.py"""
 import numpy as np
 from pwn import *
 import hashlib
@@ -437,6 +455,8 @@ print(long_to_bytes(flag_binary))
 
 """bctf{goldreich-levin-theorem.:D}"""
 {% endhighlight %}
+
+</details>
 </font>
 
 

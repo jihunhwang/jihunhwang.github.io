@@ -22,4 +22,75 @@
     if (n) { el.textContent = n + " "; }
   });
 </script>
+<!-- Blog posts: code folds.
+     1. Every code block that isn't already inside a <details> gets a fold bar (open by default), if it has MIN_LINES+ lines.
+        Title: the first-line comment or """docstring""" if it names a file (e.g. "## From server.py" -> From server.py);
+        untitled blocks say "Click to expand" / "Click to collapse".
+     2. Every code fold (hand-written ones too) gets the symbol of its language, left of Show / Hide.
+        Icons are defined in assets/css/main.scss (.fold-lang--python etc.); languages without one get no symbol. -->
+<script>
+  (function () {
+    if (!document.querySelector(".page__meta.post-meta")) { return; }
+    var MIN_LINES = 5;
+    var ICONS = { python: "Python", py: "Python", sage: "Python", c: "C", bash: "Bash", sh: "Bash", shell: "Bash", console: "Bash",
+                  javascript: "JavaScript", js: "JavaScript", latex: "LaTeX", tex: "LaTeX" };
+    var ALIAS = { py: "python", sage: "python", sh: "bash", shell: "bash", console: "bash", js: "javascript", tex: "latex" };
+    var FILE = /([\w.\-]+\.(?:py|sage|c|cpp|h|js|sh|txt|tex|json|out))\b/;
+    var BLOCKS = "figure.highlight, div.highlighter-rouge";
+
+    function languageOf(block) {
+      var code = block.querySelector("code");
+      var lang = (code && code.getAttribute("data-lang")) ||
+                 ((block.className + " " + (code ? code.className : "")).match(/language-([\w+-]+)/) || [])[1] || "";
+      return lang.toLowerCase();
+    }
+
+    document.querySelectorAll(".page__content " + BLOCKS.split(", ").join(", .page__content ")).forEach(function (block) {
+      if (block.closest("details")) { return; }
+      var code = block.querySelector("code");
+      if (!code) { return; }
+      var lines = code.textContent.replace(/\n+$/, "").split("\n");
+      if (lines.length < MIN_LINES) { return; }
+
+      var label = document.createElement("span");
+      var first = lines[0].trim();
+      var comment = first.match(/^(?:#+|\/\/+|%+)\s*(.*)$/) || first.match(/^(?:"""|\'\'\')\s*(.*?)\s*(?:"""|\'\'\')$/);
+      var file = comment && comment[1].match(FILE);
+      if (file) {
+        var text = comment[1], at = text.indexOf(file[1]), name = document.createElement("code");
+        name.textContent = file[1];
+        label.appendChild(document.createTextNode(text.slice(0, at)));
+        label.appendChild(name);
+        label.appendChild(document.createTextNode(text.slice(at + file[1].length)));
+      } else {
+        label.className = "fold-hint";
+        label.innerHTML = '<span class="fold-hint-closed">Click to expand</span><span class="fold-hint-open">Click to collapse</span>';
+      }
+
+      var summary = document.createElement("summary");
+      summary.appendChild(label);
+      var details = document.createElement("details");
+      details.className = "code-fold";
+      details.open = true;
+      block.parentNode.insertBefore(details, block);
+      details.appendChild(summary);
+      details.appendChild(block);
+    });
+
+    document.querySelectorAll(".page__content details:not(.collapse-list)").forEach(function (details) {
+      var summary = details.querySelector(":scope > summary");
+      var block = details.querySelector(BLOCKS);
+      if (!summary || !block || summary.querySelector(".fold-lang")) { return; }
+      var lang = languageOf(block);
+      if (!ICONS[lang]) { return; }
+      var icon = document.createElement("span");
+      icon.className = "fold-lang fold-lang--" + (ALIAS[lang] || lang);
+      icon.setAttribute("role", "img");
+      icon.setAttribute("aria-label", ICONS[lang]);
+      icon.title = ICONS[lang];
+      summary.appendChild(icon);
+      summary.classList.add("has-lang");
+    });
+  })();
+</script>
 <!-- end custom footer snippets -->

@@ -831,8 +831,10 @@ nc_ed.interactive()
 </font>
 
 <font size="4">
+<details open>
+<summary><code>exploit2_ghidra_ed.c</code></summary>
+
 {% highlight C %}
-// exploit2_ghidra_ed.c
 undefined8 main(EVP_PKEY_CTX *param_1)
 {
   long in_FS_OFFSET;
@@ -868,6 +870,8 @@ void __fortify_fail(undefined8 param_1)
   } while( true );
 }
 {% endhighlight %}
+
+</details>
 </font>
 
 <font size="4">
@@ -877,26 +881,34 @@ void __fortify_fail(undefined8 param_1)
 
 <font size="4">
 <p>Let's pay attention to those two lines first (technically four, but two are more or less print statements, so you know what I mean):</p>
+<details open>
+<summary>From <code>exploit2_ghidra_ed.c</code></summary>
+
 {% highlight C %}
-// From exploit2_ghidra_ed.c
 puts("\nWaiting for heart beat request...");
 __isoc99_scanf(" %d:%s",&local_41c,local_418);
 puts("Sending heart beat response...");
 write(1,local_418,(long)local_41c);
 {% endhighlight %}
+
+</details>
 <p>The program takes the length of the input and stores it as <code>local_41c</code>, and the string as <code>local_418</code> of length 1032 bytes, but using <code>scanf()</code> function! </p>
 
 <p>Then, there is another local variable <code>local_10</code>. This is actually quite interesting.</p>
 </font>
 
 <font size="4">
+<details open>
+<summary>from <code>exploit2_ghidra_ed.c</code></summary>
+
 {% highlight C %}
-// from exploit2_ghidra_ed.c
 if (local_10 != *(long *)(in_FS_OFFSET + 0x28)) {
                     /* WARNING: Subroutine does not return */
     __stack_chk_fail();
   }
 {% endhighlight %}
+
+</details>
 </font>
 
 <font size="4">

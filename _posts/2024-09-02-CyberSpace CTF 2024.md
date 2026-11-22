@@ -27,9 +27,10 @@ header:
 </center>
 
 
-```python
-### chall.sage
+<details open markdown="1">
+<summary><code>chall.sage</code></summary>
 
+```python
 from Crypto.Util.number import bytes_to_long
 flag = REDACTED 
 print(len(flag)) 
@@ -42,6 +43,8 @@ enc = a * cos(x) + b * sin(x)
 #38
 #2.78332652222000091147933689155414792020338527644698903976732528036823470890155538913578083110732846416012108159157421703264608723649277363079905992717518852564589901390988865009495918051490722972227485851595410047572144567706501150041757189923387228097603575500648300998275877439215112961273516978501e45
 ```
+
+</details>
 
 
 
@@ -179,8 +182,10 @@ The row vector with the third element being $0$ gives a solution $(x',y')=(1,2)$
 Let us divert back to the main topic. We can apply the same lines of reasonings for this challenge. However there is a small caveat: the third coordinate is unlikely to be zero in this particular challenge due to the errors introduced by floating-point arithmetic. But we are given that the length of the flag is 38, making $a$ and $b$ less than around $256^{38/2} = 2^{152}$, which is considerably smaller than $2^{1000}$. So, there is a good chance that LLL can still solve this problem, we just need to hope that the error is going to be small enough (e.g. less than $\mathrm{enc}$).
 </p>
 
+<details open markdown="1">
+<summary><code>trendy-solve.sage</code></summary>
+
 ```python
-## trendy-solve.sage
 from Crypto.Util.number import bytes_to_long, long_to_bytes
 
 R = RealField(1000)
@@ -212,12 +217,16 @@ B_lll_int
 ## (remaining entries are redacted due to excessive length)
 ```
 
+</details>
+
 <p>
 This is good news -- we have a vector (which in fact is the first vector) that seems promisingly short (entries smaller than both $\mathrm{enc}$ and $2^{152}$. This might be the vector that contains our solution $(a', b', (\mathsf{error}))$! And as you might have guessed, it turns out the answer is <b>yes</b> :-)
 </p>
 
+<details open markdown="1">
+<summary><code>trendy-solve.sage</code> continued</summary>
+
 ```python
-## trendy-solve.sage continued
 ...
 for j in range(0,3):
     print(long_to_bytes(int(abs(B_lll[0][j]))))
@@ -225,6 +234,8 @@ for j in range(0,3):
 # b'ndy_FuN_Th35e_D4Y5}'
 # b'u\x12\x1e\xc4\xe9\xde\xbf\xcaF\x83\xd1\x17y\xf9\xc7?\x97\xa4\xc9'
 ```
+
+</details>
 
 <p></p>
 
@@ -235,7 +246,6 @@ for j in range(0,3):
 <details>
 <summary><code>trendy-sol.sage</code></summary>
 {% highlight python %}
-## trendy-sol.sage
 from Crypto.Util.number import bytes_to_long, long_to_bytes
 
 R = RealField(1000)

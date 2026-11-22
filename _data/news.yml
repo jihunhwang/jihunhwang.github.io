@@ -18,12 +18,25 @@
 
 # ---------------------------------------------------------------- 2026
 
+- date: November 2026
+  text: >-
+    Our new preprint *Local Leakage Resilience of Multiplication-friendly Shamir
+    Secret Sharing* is now [online](@paper)!
+  refs:
+    paper: { data: publications_phd, title: "Local Leakage Resilience of Multiplication-friendly Shamir Secret Sharing", field: full_version }
+
 - date: September 2026
   text: >-
     Our new preprint *Energy Estimation of the Hamming Slice and its Applications*
     is on [arXiv](@arxiv)!
   refs:
     arxiv: { data: publications_phd, title: "Energy Estimation of the Hamming Slice and its Applications", field: arXiv }
+
+- date: August 2026
+  text: >-
+    [Xiuyu](@Xiuyu Ye) and I are now running our
+    [cryptography reading group](https://xiuyuye.github.io/purdue-crypto-read/).
+    Reach out if you'd like to give a talk!
 
 - date: August 2026
   text: >-

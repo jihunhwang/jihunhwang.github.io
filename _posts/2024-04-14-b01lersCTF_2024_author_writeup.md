@@ -29,8 +29,10 @@ mathjax: true
 <p></p>
 </center>
 
+<details open markdown="1">
+<summary><code>half-big-rsa.py</code></summary>
+
 ```python
-## half-big-rsa.py
 import math
 from Crypto.Util.number import getPrime, bytes_to_long, long_to_bytes
 import os
@@ -52,12 +54,18 @@ with open("output.txt", "w") as f:
     f.write("c = {0}\n".format(c))
 ```
 
+</details>
+
+<details open markdown="1">
+<summary><code>output.txt</code></summary>
+
 ```
-## output.txt
 e = 8190
 n = 665515140120452927777672138241759151799589898667434054796291409500701895847040006534274017960741836352283431369658890777476904763064058571375981053480910502427450807868148119447222740298374306206049235106218160749784482387828757815767617741823504974133549502118215185814010416478030136723860862951197024098473528800567738616891653602341160421661595097849964546693006026643728700179973443277934626276981932233698776098859924467510432829393769296526806379126056800758440081227444482951121929701346253100245589361047368821670154633942361108165230244033981429882740588739029933170447051711603248745453079617578876855903762290177883331643511001037754039634053638415842161488684352411211039226087704872112150157895613933727056811203840732191351328849682321511563621522716119495446110146905479764695844458698466998084615534512596477826922686638159998900511018901148179784868970554998882571043992165232556707995154316126421679595109794273650628957795546293370644405017478289280584942868678139801608538607476925924119532501884957937405840470383051787503858934204828174270819328204062103187487600845013162433295862838022726861622054871029319807982173856563380230936757321006235403066943155942418392650327854150659087958008526462507871976852849
 c = 264114212766855887600460174907562771340758069941557124363722491581842654823497784410492438939051339540245832405381141754278713030596144467650101730615738854984455449696059994199389876326336906564161058000092717176985620153104965134542134700679600848779222952402880980397293436788260885290623102864133359002377891663502745146147113128504592411055578896628007927185576133566973715082995833415452650323729270592804454136123997392505676446147317372361704725254801818246172431181257019336832814728581055512990705620667354025484563398894047211101124793076391121413112862668719178137133980477637559211419385463448196568615753499719509551081050176747554502163847399479890373976736263256211300138385881514853428005401803323639515624537818822552343927090465091651711036898847540315628282568055822817711675290278630405760056752122426935056309906683423667413310858931246301024309863011027878238814311176040130230980947128260455261157617039938807829728147629666415078365277247086868327600962627944218138488810350881273304037069779619294887634591633069936882854003264469618591009727405143494184122164870065700859379313470866957332849299246770925463579384528152251689152374836955250625216486799615834558624798907067202005564121699019508857929778460
 ```
+
+</details>
 
 <p>To begin with, we are given the equation $c = m^e \text{ mod } n$ where $n$ is a 4096-bit prime number. Normally, we'd be able to compute $d := e^{-1} \text{ mod } n-1$ and find $m$ by computing $c^d \text{ mod } n$, but unfortunately $e^{-1} \text{ mod } n-1$ does not exist as $g := \gcd(e, n-1) = 18 \neq 1$.</p>
 
@@ -165,7 +173,6 @@ for i in range(0, 24 * g):
 <details>
 <summary><code>sol.py</code></summary>
 {% highlight python %}
-## sol.py
 import math
 from Crypto.Util.number import getPrime, bytes_to_long, long_to_bytes
 import os
@@ -241,7 +248,6 @@ for i in range(0, 24 * g):
 <details>
 <summary><code>server-dist.py</code></summary>
 {% highlight python %}
-## server-dist.py
 import os
 import sys
 import time
@@ -350,8 +356,10 @@ else:
 
 <p><code>server-dist.py</code> file might be a bit long, but in reality, there are only a few lines where we need to pay attention to.</p>
 
+<details open>
+<summary>From <code>server-dist.py</code></summary>
+
 {% highlight python %}
-## From server-dist.py
 print("n =", n)
 print("k =", n)
 ...
@@ -371,6 +379,8 @@ for s_i in shares:
 
 sum_of_shares_processed = (sum_of_shares * pow(some_factor, -1, p)) % p
 {% endhighlight %}
+
+</details>
 
 <p>First, the server knows the secret $s$ (obviously), sets $n = k$, and they are sampling the polynomial $p(X) \in \mathbb{F}_p[X]/(X^{n})$ of degree $n-1$. Second, they lets you choose the evaluation places $\alpha_i$'s for all $i = 1,2,\dots, n$. Third, you have to choose them wisely so that the sum of all shares $p(\alpha_i)$'s is a multiple of the secret. </p>
 
@@ -406,8 +416,10 @@ sum_of_shares_processed = (sum_of_shares * pow(some_factor, -1, p)) % p
 
 <p>We are then left with just $ns \text{ mod } p$, which we can just have them divide it by $n$.</p>
 
+<details open>
+<summary><code>sol.py</code></summary>
+
 {% highlight python %}
-## sol.py
 import os
 import sys
 import time
@@ -458,6 +470,8 @@ sum_shares = (sum_shares * pow(n, -1, p)) % p
 print(long_to_bytes(sum_shares)) 
 ### b'bctf{P0LYN0m14l_1N_M0d_P_12_73H_P0W3Rh0u23_0F_73H_5h4M1r}'
 {% endhighlight %}
+
+</details>
 </font>
 
 <p>Flag!</p>
@@ -547,12 +561,16 @@ if __name__ == '__main__':
 
 <p></p>
   <p>This is a well-known insecure implementation of RC4. The only part that you need to pay attention to is the following:</p>
+<details open>
+<summary>From <code>server-dist.py</code></summary>
+
 {% highlight python %}
-### From server-dist.py
 S[i] ^= S[j] ## swap values of S[i] and S[j]
 S[j] ^= S[i]
 S[i] ^= S[j]
 {% endhighlight %}
+
+</details>
 
 <p>Logically, this is equivalent to:</p>
 {% highlight python %}
@@ -564,8 +582,10 @@ S[j] = temp
 
 <p>If the plaintext is long---like very long---then we are certainly bound to reach a point where <code>S[i] = S[j]</code> (and/or <code>i = j</code>). Once this happens, as said above, <code>S</code> will be updated as <code>S[i] = S[j] = 0</code>, and this will be 'accumulated' and eventually transform <code>S</code> into a sequence of zeroes, which leaves (some parts of) the plaintext unencrypted. Therefore, our goal is to just make the plaintext very long by padding it with a bunch of garbage data or empty characters/spaces, so the plaintext appears at the end of the ciphertext.</p>
 
+<details open markdown="1">
+<summary><code>sol.py</code></summary>
+
 ```python
-# sol.py
 import pwn
 import binascii
 
@@ -583,6 +603,8 @@ unhexed_ct = binascii.unhexlify(ciphertext)
 print(unhexed_ct[len(unhexed_ct) - 50:len(unhexed_ct)])
 ## bctf{1f_gOOgL3_541D_1T_15_b4D_Th3n_1T_15_b4D}
 ```
+
+</details>
 
 <p></p>
 

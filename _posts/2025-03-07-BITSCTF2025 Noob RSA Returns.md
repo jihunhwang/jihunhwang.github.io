@@ -21,8 +21,10 @@ Sadly I did not get enough time to work on this chall until now, a month after t
 </p>
 </font>
 
+<details open markdown="1">
+<summary><code>encrypt.py</code></summary>
+
 ```python
-## encrypt.py
 from Crypto.Util.number import getPrime, bytes_to_long
 
 def GenerateKeys(p, q):
@@ -51,6 +53,8 @@ def Encrypt():
 
 Encrypt()
 ```
+
+</details>
 
 <details>
 <summary>Parameters</summary>

@@ -39,7 +39,6 @@ During the CTF, I worked closely with <a href="https://dm248.github.io/">dm248</
 <details>
 <summary><code>encrypt.py</code></summary>
 {% highlight python %}
-## encrypt.py
 import base64
 import hashlib
 
@@ -123,8 +122,10 @@ I realized this only after failing even when trying <code>pycountry.historic_cou
 </p>
 </font>
 
+<details open markdown="1">
+<summary><code>decrypt.py</code></summary>
+
 ```python
-## decrypt.py
 import base64
 import hashlib
 
@@ -189,6 +190,8 @@ if __name__ == "__main__":
 
 # 0xL4ugh{sad!__no_easy_challsanymore}
 ```
+
+</details>
 
 <p></p>
 
@@ -387,9 +390,10 @@ First of all, a dirty plate represents a plaintext, and a cleaned plate represen
 </p>
 </font>
 
-```python
-## From Challenge.py
+<details open markdown="1">
+<summary>From <code>Challenge.py</code></summary>
 
+```python
     def clean(self, data):
         plate = data.encode()
         cipher = AES.new(KEY, AES.MODE_CTR, nonce=IV)
@@ -399,6 +403,8 @@ First of all, a dirty plate represents a plaintext, and a cleaned plate represen
 plate = json.dumps({"plate_no": plate_no, "plate_prop": plate_prop})
 cleaned = shop.clean(plate)
 ```
+
+</details>
 
 <font size="4">
 <p>
@@ -434,9 +440,10 @@ In our case, we want to 'forge' the ciphertext without knowing the key. But we k
 </p>
 </font>
 
-```python
-## From Challenge.py
+<details open markdown="1">
+<summary>From <code>Challenge.py</code></summary>
 
+```python
 print("You will be given a plate, and you're supposed to clean it! Let me do the first one for you.")
 
 plate_no = f"{you.dishes_washed}"
@@ -447,6 +454,8 @@ cleaned = shop.clean(plate)
 print(f"Dirty plate: {plate}")
 print(f"Cleaned plate: {cleaned}")
 ```
+
+</details>
 
 <font size="4">
 <p>
@@ -463,9 +472,10 @@ we can retreive the second ciphertext $\texttt{ctxt}_2$ without knowing the key.
 </p>
 </font>
 
-```python
-## sol_part1.py
+<details open markdown="1">
+<summary><code>sol_part1.py</code></summary>
 
+```python
 def enc_iv_and_ctr(init_plate_no, init_plate_prop, init_cipher):
     plate = json.dumps({"plate_no": init_plate_no, "plate_prop": init_plate_prop})
     plate = plate.encode()
@@ -490,15 +500,18 @@ enc_plate(plate_no, plate_prop, init_plate_no, init_plate_prop, init_cipher)
 # {"s": 6942379853477073704774142087576474862382708715528191074038523108381, 
 # "r": 7437506340832881608780633632511042990820829922328485508084330047726}
 ```
+
+</details>
 <font size="4">
 <p>
 The cheque it returns upon 'washing the dirty dish' successfully gives an elliptic curve vibe. But for now, let us keep going:
 </p>
 </font>
 
-```python
-## sol_part1.py
+<details open markdown="1">
+<summary><code>sol_part1.py</code></summary>
 
+```python
 plate_no = "1"
 plate_prop = 4
 enc_plate(plate_no, plate_prop, init_plate_no, init_plate_prop, init_cipher)
@@ -552,6 +565,8 @@ enc_plate(plate_no, plate_prop, init_plate_no, init_plate_prop, init_cipher)
 #5729075718eb8e7638b0ba4b7b14942deb9f9550f6e59f4db6b83de599f7666b0f3a7e80177cde6aabf04f51ebfb4e3e746916ad755684ce114543835b42e56d
 ```
 
+</details>
+
 <p></p>
 
 <font size="4">
@@ -560,9 +575,10 @@ The receipt above actually is the encrypted flag. Its secret key is a SHA256 has
 </p>
 </font>
 
-```python
-## From challenge.py
+<details open markdown="1">
+<summary>From <code>challenge.py</code></summary>
 
+```python
 class CoffeShop:
     def __init__(self, available_credits):
         self.available = available_credits
@@ -597,6 +613,8 @@ class CoffeShop:
             print(f"Here's your receipt: ")
             return iv.hex() + cipher.encrypt(pad(FLAG, 16)).hex()
 ```
+
+</details>
 <p></p>
 
 <font size="4">
@@ -605,9 +623,10 @@ The cheques we have been getting after washing each dishes was an ECDSA signatur
 </p>
 </font>
 
-```python
-## From challenge.py
+<details open markdown="1">
+<summary>From <code>challenge.py</code></summary>
 
+```python
     def pay_player(self, player):
         credit = "100 EGP"
         sha256 = hashlib.sha256()
@@ -618,6 +637,8 @@ The cheques we have been getting after washing each dishes was an ECDSA signatur
         coin = self.privkey.sign(hash, self.ks.pop())
         return json.dumps({"s": int(coin.s), "r": int(coin.r)})
 ```
+
+</details>
 <p></p>
 
 <font size="4">
@@ -626,9 +647,10 @@ Let us first save all eight cheques as signatures $\texttt{sig}_0, \texttt{sig}_
 </p>
 </font>
 
-```python
-## sol_part2.sage
+<details open markdown="1">
+<summary><code>sol_part2.sage</code></summary>
 
+```python
 curve = ecdsa.curves.NIST224p
 g = curve.generator
 d = random.randint(1, curve.order - 1)
@@ -675,6 +697,8 @@ sig7 = ecdsa.ecdsa.Signature(
 print(pubkey.verifies(hash, sig7)) # True
 ```
 
+</details>
+
 <p></p>
 
 <font size="4">
@@ -683,9 +707,10 @@ Reading the code for functions <code>gen_ks</code> and <code>pay_player</code> a
 </p>
 </font>
 
-```python
-## From challenge.py
+<details open markdown="1">
+<summary>From <code>challenge.py</code></summary>
 
+```python
     def gen_ks(self):
         c = [random.randint(1, self.curve.order - 1) for _ in range(6)]
         self.ks = [random.randint(1, self.curve.order - 1)]
@@ -701,6 +726,8 @@ Reading the code for functions <code>gen_ks</code> and <code>pay_player</code> a
         coin = self.privkey.sign(hash, self.ks.pop())
         return json.dumps({"s": int(coin.s), "r": int(coin.r)})
 ```
+
+</details>
 
 <font size="4">
 <p>
@@ -745,14 +772,17 @@ So we can actually compute all keys $\texttt{ks}_i$'s (values in <code>ks</code>
 </p>
 </font>
 
-```python
-## sol_part2.sage
+<details open markdown="1">
+<summary><code>sol_part2.sage</code></summary>
 
+```python
 sigs = [sig0, sig1, sig2, sig3, sig4, sig5, sig6, sig7]
 a_array = [(pow(sigs[i].s, -1, n) * hash) % n for i in range(0, 8)]
 b_array = [(pow(sigs[i].s, -1, n) * sigs[i].r) % n for i in range(0, 8)]
 k_array = [a_array[7-i] + b_array[7-i] * x for i in range(0, 8)]
 ```
+
+</details>
 <font size="4">
 <p>
 Now that we have all $\texttt{ks}_i$'s, we can plug them into the system of equations $\texttt{ks}_i = p(\texttt{ks}_{i-1})$ and solve for the coefficients $c_j$'s of $p(x)$. 
@@ -764,9 +794,10 @@ The first goal should be to find unique coefficients $c_0, ..., c_5$, then later
 </p>
 </font>
 
-```python
-## sol_part2.sage
+<details open markdown="1">
+<summary><code>sol_part2.sage</code></summary>
 
+```python
 # Pick ks_1 = p(ks_0), ..., ks_6 = p(ks_5)
 # => ks = c Ks
 R.<x> = PolynomialRing(Zmod(n))
@@ -783,6 +814,8 @@ for j in range(0, 6):
     pks6_ks7 -= c_array[j][0] * (a_array[1] + b_array[1] * x)**j
     # c_array[j][0] because c_array is technically a matrix
 ```
+
+</details>
 
 <font size="4">
 <p>
@@ -801,9 +834,10 @@ But there is still some hope left. We can find the roots of the numerator instea
 </p>
 </font>
 
-```python
-## sol_part2.sage
+<details open markdown="1">
+<summary><code>sol_part2.sage</code></summary>
 
+```python
 d = pks6_ks7.numerator().roots()
 
 ctxt = '5729075718eb8e7638b0ba4b7b14942deb9f9550f6e59f4db6b83de599f7666b0f3a7e80177cde6aabf04f51ebfb4e3e746916ad755684ce114543835b42e56d'
@@ -821,6 +855,8 @@ for KEY,_ in d:
 # b'\xac\x96\x87\xb0t\xf2\t\x97\x18-\xe4 1^\xf9e\xc4\xda\x98\x8e\xdf\xb6\xa7\x97\xc2JoE\x10\xf6\xe7\xd3\xb4\x8c#8d\xf3\xdci\xef\xef\x82<\xb4\x01"\x89'
 # b'flag{efz6vLXjr49NnV7OVBpQSI6opucVMqWs}\n\n\n\n\n\n\n\n\n\n'
 ```
+
+</details>
 
 <p></p>
 
@@ -1034,9 +1070,10 @@ for KEY,_ in d:
 
 ## prime_suspects
 
-```python
-## challenge.py
+<details open markdown="1">
+<summary><code>challenge.py</code></summary>
 
+```python
 from Crypto.Util.number import bytes_to_long
 from Crypto.Util.number import getPrime
 from SECRET import flag
@@ -1056,6 +1093,8 @@ print(f"{suspect1 = }")
 print(f"{suspect2 = }")
 print(f"{suspect3 = }")
 ```
+
+</details>
 <font size="4">
 <details>
 <summary>Parameters</summary>
@@ -1123,8 +1162,10 @@ This was the one that struggled me the most (and the reason this writeup was so 
 </p>
 </font>
 
+<details open markdown="1">
+<summary><code>chall.py</code></summary>
+
 ```python
-## chall.py
 from Crypto.Util.number import getPrime, isPrime, bytes_to_long
 
 p=getPrime(512)
@@ -1143,6 +1184,8 @@ print(f"{n = }")
 print(f"{e = }")
 print(f"{c = }")
 ```
+
+</details>
 
 <font size="4">
 <details>
