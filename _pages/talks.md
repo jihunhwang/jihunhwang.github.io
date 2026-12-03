@@ -38,30 +38,6 @@ talks_invited.yml and talks_conference.yml are the data files, they are in /_dat
 
 
 <style>
-/* Venue badge */
-abbr.venue-badge {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-size: 0.8em;
-  font-weight: bold;
-  font-style: normal;
-  color: white;
-  vertical-align: middle;
-  margin-right: 5px;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-abbr.venue-badge a {
-  color: white;
-  text-decoration: none;
-}
-
-abbr.venue-badge a:hover {
-  text-decoration: underline;
-}
-
 /* Talk link buttons and abstract toggle: see "Publications and talks" in assets/css/main.scss */
 
 </style>

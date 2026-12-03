@@ -10,20 +10,17 @@
     {% assign second_last_index = authors_count | minus:2 %}
     with
     {% for author in paper.coauthors %}
-      {% assign url = site.data.people[author] %}{% if url %}<a href="{{ url }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% if forloop.index0 < second_last_index %},{% elsif forloop.index0 == second_last_index %}, and{% endif %}{% endfor %}<br>{% endif %}
+      {% assign url = site.data.people[author] %}{% if url %}<a class="author-link" href="{{ url }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% if forloop.index0 < second_last_index %},{% elsif forloop.index0 == second_last_index %}, and{% endif %}{% endfor %}<br>{% endif %}
     <div class="meta-row">
     {%- if paper.abbr -%}
       {%- assign venue_info = site.data.venues[paper.abbr] -%}
       {%- if venue_info -%}
-        {%- if venue_info.color -%}
-          {%- assign badge_style = venue_info.color | prepend: 'background-color:' -%}
-        {%- else -%}
-          {%- assign badge_style = 'background-color:#555' -%}
-        {%- endif -%}
+        {%- assign badge_color = venue_info.color | default: '#555555' -%}
+        {%- assign badge_color_light = venue_info.color_light | default: badge_color -%}
         {%- assign badge_url = paper.venue_url | default: venue_info.url -%}
-        <abbr class="venue-badge" style="{{ badge_style }}">
+        <abbr class="venue-badge" style="--venue-color: {{ badge_color }}; --venue-color-light: {{ badge_color_light }};">
           {%- if badge_url -%}
-            <a href="{{ badge_url }}">{{ paper.venue }}</a>
+            <a class="venue-link" href="{{ badge_url }}">{{ paper.venue }}</a>
           {%- else -%}
             {{ paper.venue }}
           {%- endif -%}
@@ -38,6 +35,7 @@
     {% if paper.arXiv %}<a class="link-pill" href="{{ paper.arXiv }}"><i class="fas fa-file-pdf"></i>arXiv</a>{% endif %}
     {% if paper.ECCC %}<a class="link-pill" href="{{ paper.ECCC }}"><i class="fas fa-file-pdf"></i>ECCC</a>{% endif %}
     {% if paper.NTRS %}<a class="link-pill" href="{{ paper.NTRS }}"><i class="fas fa-file-pdf"></i>NTRS</a>{% endif %}
+    {% if paper.poster %}<a class="link-pill" href="{{ paper.poster }}"><i class="fas fa-image"></i>Poster{% if paper.poster_venue %} ({{ paper.poster_venue }}){% endif %}</a>{% endif %}
     {% if paper.doi %}<a class="link-pill" href="https://doi.org/{{ paper.doi }}"><i class="fas fa-link"></i>DOI</a>{% endif %}
     {% if paper.slides %}<a class="link-pill" href="{{ paper.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
     {% if paper.demo %}<a class="link-pill" href="{{ paper.demo }}"><i class="fas fa-play"></i>Demo</a>{% endif %}

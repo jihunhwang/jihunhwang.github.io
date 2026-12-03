@@ -98,21 +98,21 @@ details .highlight pre {
 ----------------------------- */
 
 :root {
-  --ui-border-color: var(--global-border-color);  // button outlines, abstract bar (#c4c9cd in light mode)
+  --ui-border-color: #80868b;                     // button and tag outlines, abstract bar (3.7:1 on white)
   --ui-divider-color: #d6dadd;                     // timeline row separators, a step lighter than borders
 }
 
 html[data-theme="dark"] {
-  --ui-border-color: var(--global-border-color);
+  --ui-border-color: #7a7a7a;                     // dark mode (3.8:1 on the dark background)
   --ui-divider-color: var(--global-border-color);
 }
 
 :root {
-  --theorem-bg: #f3f6f9;         // theorem/definition boxes in math posts
+  --theorem-bg: #f3f3f3;         // neutral grey tint: theorem boxes in math posts, job-market box on the homepage
 }
 
 html[data-theme="dark"] {
-  --theorem-bg: #2a2d30;
+  --theorem-bg: #2a2a2a;
 }
 
 /* -----------------------------
@@ -182,8 +182,8 @@ html[data-theme="dark"] {
 .link-pill:hover,
 .link-pill:focus-visible {
   color: var(--global-bg-color);
-  border-color: var(--global-link-color);
-  background: var(--global-link-color);
+  border-color: var(--global-link-color-hover);
+  background: var(--global-link-color-hover);
 }
 
 .abstract-toggle[aria-expanded="true"] {
@@ -374,8 +374,8 @@ html[data-theme="dark"] {
 .post-tag:focus-visible,
 .page__meta a.post-tag:hover {
   color: var(--global-bg-color);
-  background: var(--global-link-color);
-  border-color: var(--global-link-color);
+  background: var(--global-link-color-hover);
+  border-color: var(--global-link-color-hover);
 }
 
 .post-description {
@@ -606,3 +606,160 @@ html[data-theme="dark"] {
 .page__content details > summary .fold-hint-open { display: none; }
 .page__content details[open] > summary .fold-hint-open { display: inline; }
 .page__content details[open] > summary .fold-hint-closed { display: none; }
+
+// Job-market notice on the homepage (index.md). Bar and icon use the brighter hover colour so it stands out.
+.page__content .job-market {
+  margin: 0 0 1.3em;
+  padding: 0.8em 1.1em;
+  background: var(--theorem-bg);
+  border-left: 4px solid var(--global-link-color-hover);
+  border-radius: 0 4px 4px 0;
+
+  p { margin: 0; }
+  p + p { margin-top: 0.35em; }
+
+  .job-market__title {
+    font-weight: bold;
+
+    i {
+      margin-right: 0.5em;
+      color: var(--global-link-color-hover);
+    }
+  }
+}
+
+// Links site-wide: muted colour at rest (--global-link-color), brighter on hover (--global-link-color-hover).
+//   light: plum #6f216f -> magenta #b509ac      dark: soft grey-blue #8cbac7 -> #2698ba
+// Set in _sass/theme/_default.scss and _dark.scss. Buttons and tags have their own filled hover style,
+// and venue-badge links keep the badge's text colour.
+.page__content a:not(.link-pill):not(.post-tag):not(.venue-link):hover,
+.page__content a:not(.link-pill):not(.post-tag):not(.venue-link):focus-visible,
+.archive a:not(.link-pill):not(.post-tag):not(.venue-link):hover,
+.archive a:not(.link-pill):not(.post-tag):not(.venue-link):focus-visible {
+  color: var(--global-link-color-hover);
+}
+
+// Venue badges on the Research page. Colours come from _data/venues.yml via CSS variables on each badge.
+// The border is always the same colour as the fill:
+//   light mode: 22% tint of --venue-color-light (color_light, or color) over the page, dark text
+//   dark mode:  50% tint of --venue-color (color) over the page, light text
+abbr.venue-badge {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 1px 6px;                 // + 1px border = the same size as the link buttons
+  border: 1px solid transparent;    // light mode: the tint below shows through it, so border = fill
+  border-radius: 4px;
+  font-size: 0.8em;
+  font-weight: bold;
+  font-style: normal;
+  color: var(--global-text-color);
+  vertical-align: middle;
+  white-space: nowrap;
+  text-decoration: none;
+
+  // the tint: a translucent layer of the venue colour behind the text, extended under the border
+  &::before {
+    content: "";
+    position: absolute;
+    top: -1px; right: -1px; bottom: -1px; left: -1px;
+    z-index: -1;
+    border-radius: 4px;
+    background: var(--venue-color-light);
+    opacity: 0.22;                  // light-mode tint strength
+  }
+
+  a,
+  a:visited {
+    color: inherit;
+  }
+}
+
+html[data-theme="dark"] abbr.venue-badge::before {
+  background: var(--venue-color);
+  opacity: 0.5;                     // dark-mode tint strength
+}
+
+/* -----------------------------
+   Sidebar text size: bio/location/employer 0.86em, 15.5px with the 18px desktop base
+   (theme default 0.75em, 13.5px). The name stays at 1em, the same size as the site title top left.
+----------------------------- */
+
+.sidebar p,
+.sidebar li {
+  font-size: 0.86em;
+}
+
+/* -----------------------------
+   Sidebar profile links as a row of icons (_includes/author-profile.html)
+----------------------------- */
+
+// In the sidebar, the icons and the space between them shrink with the sidebar's width (cqi = 1% of it),
+// down from their full size, only as far as needed to keep six icons on one row in narrow windows.
+// unquote(): this site's old Sass compiler would otherwise try to work out min() itself and fail on the mixed units.
+.author__urls {
+  @include breakpoint($large) {
+    container-type: inline-size;
+  }
+}
+
+.author__urls .author__icons {
+  display: flex;
+  flex-wrap: nowrap;                // phone "Follow" dropdown: one row, not a column as narrow as the button
+  align-items: center;
+  gap: 0.5em 0.75em;                // space between icons; the row starts at the left
+
+  // in the sidebar: wrap only if there are ever more icons than fit
+  @include breakpoint($large) {
+    flex-wrap: wrap;
+    column-gap: unquote("min(0.75em, 5.4cqi)");
+  }
+
+  // space below the location/employer lines, which only show at this width
+  @media screen and (min-width: $sidebar-screen-min-width) {
+    margin-top: 0.75em;
+  }
+
+  a {
+    display: inline-flex;
+    margin: 0;
+    padding: 0;
+    font-size: 1.5em;               // about 23px on desktop
+    line-height: 1;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+
+    @include breakpoint($large) {
+      font-size: unquote("min(1.5em, 12cqi)");
+    }
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: none;
+      opacity: 0.7;
+      transform: translateY(-1px);
+    }
+  }
+
+  // each icon at its natural width, so the gap above is the real space between them
+  // (the theme's fixed-width boxes, fa-fw and ai-fw, would add uneven padding)
+  i {
+    width: auto;
+  }
+
+  // ORCID and LinkedIn in the text colour like the other icons (black in light mode, light grey in dark mode),
+  // not their brand green and blue
+  .ai-orcid,
+  .fa-linkedin {
+    color: inherit;
+  }
+}
+
+// GitHub's brand colour is near-black (#171516), which disappears on the dark background
+html[data-theme="dark"] .social-icons .fa-github {
+  color: var(--global-text-color);
+}
+
+// The phone dropdown's pointer arrow was hard-coded white; match the dropdown background instead
+.author__urls:after {
+  border-color: var(--global-bg-color) transparent;
+}

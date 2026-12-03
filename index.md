@@ -4,20 +4,31 @@ permalink: /
 author_profile: true
 ---
 
+<!--
 <p class="home-tagline">You have finally reached the end of the internet!</p>
 
-Just kidding. My name is Jihun (I go by Jimmy). I am a Ph.D. candidate in [Computer Science](https://www.cs.purdue.edu/) at [Purdue University](https://www.purdue.edu/), where I am fortunate to be advised by Professor 
+Just kidding.
+-->
+
+<div class="job-market">
+  <p class="job-market__title"><i class="fas fa-bullhorn" aria-hidden="true"></i>On the 2026-27 job market</p>
+  <p>I am seeking <b>postdoctoral</b> and <b>industry research</b> positions starting in <b>Summer/Fall 2027</b>. 
+  </p>
+</div>
+
+My name is Jihun (I go by Jimmy). I am a Ph.D. candidate in [Computer Science](https://www.cs.purdue.edu/) at [Purdue University](https://www.purdue.edu/), where I am fortunate to be advised by Professor 
   {% include person_link.html name="Hemanta Maji" %}.
 I spent several summers at [NASA GSFC](https://www.nasa.gov/goddard) ([Code 450](https://www.nasa.gov/goddard/flight-projects-directorate/fpd-programs-and-projects/)) as a research intern, hosted by Dr.
   {% include person_link.html name="Alan Hylton" %}.
 
-Before Purdue, I did my Master's in [Computer Science](https://www.cics.umass.edu/) at [UMass Amherst](https://www.umass.edu/) where I briefly worked with Professor 
-  {% include person_link.html name="Adam O'Neill" %}. I finished my undergrad in [Mathematics](https://www.math.umass.edu/) with a minor in [Physics](https://www.physics.umass.edu/) at the same institution, and wrote my senior thesis under Professor 
-  {% include person_link.html name="Panos Kevrekidis" display="Panayotis (Panos) Kevrekidis" %}.
+Before Purdue, I did my Master's in [Computer Science](https://www.cics.umass.edu/) and undergrad in [Mathematics](https://www.math.umass.edu/) with a minor in [Physics](https://www.physics.umass.edu/) from [UMass Amherst](https://www.umass.edu/), where I briefly worked with Professor
+  {% include person_link.html name="Adam O'Neill" %} and wrote my senior thesis under Professor
+  {% include person_link.html name="Panos Kevrekidis" %}.
 <!--- on extreme wave events ([Abstract here](/Downloads/Hwang_Abstract.pdf)).--->
 
 I am interested in any topics in or related to theoretical computer science and computer security. 
-Currently, I am most interested in [information-theoretic cryptography](https://itcrypto.github.io/). I also like to talk about computer networks and high-performance computing. See my [**Research**](/research) page for details.
+Currently, I am most interested in [information-theoretic cryptography](https://itcrypto.github.io/). I also like to talk about computer networks, high-performance computing, and trustworthy machine learning. 
+See my [**Research**](/research) page for details.
 
 I occasionally play 
   [CTFs](https://ctftime.org/ctf-wtf/) 
@@ -32,6 +43,6 @@ https://github.com/CygnusX-26/ctftime-card
 I added a JavaScript code in /assets/js/main.min.js so the theme (light or dark) gets changed automatically when the website's theme gets toggled between light and dark modes. It's a little laggy, but I still like it!
 -->
 
-<a href="https://ctftime.org/team/11464" id="ctf-link">
+<!-- <a href="https://ctftime.org/team/11464" id="ctf-link">
   <img id="ctf-stats-widget" alt="b01lers ctftime stats" />
-</a>
+</a> -->

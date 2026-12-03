@@ -1,4 +1,9 @@
 # https://htmlcolorcodes.com/
+#
+# Venue badges on the Research page (_includes/publication_list.html, styles in assets/css/main.scss):
+#   color:        dark mode: 50% tint of this colour with light text (and light mode, unless color_light is set)
+#   color_light:  optional; light mode: pale 22% tint of this colour with dark text
+#                 (if left out, light mode uses `color`)
 
 
 ITC:
@@ -30,4 +35,5 @@ Preprint:
 
 INSTEMED:
   url: "https://education.purdue.edu/research/centers-and-institutes/catalyst/indiana-stem-ed-conference/"
-  color: "#8E6F3E"
+  color: "#725932"        # dark mode: a little darker than the light-mode colour
+  color_light: "#8E6F3E"  # light mode (unchanged)

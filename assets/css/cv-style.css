@@ -89,7 +89,7 @@
 }
 
 .cv-contact-item i {
-  color: var(--global-link-color);
+  color: var(--global-link-color-hover);
 }
 
 .cv-profiles {
@@ -138,7 +138,7 @@
 
 .cv-tt-badge {
   display: inline-block;
-  background: var(--global-link-color);
+  background: var(--global-link-color-hover);
   color: #fff;
   font-weight: 700;
   font-size: 0.7rem;
@@ -172,7 +172,7 @@
 
 .cv-tt-org i,
 .cv-tt-location i {
-  color: var(--global-link-color);
+  color: var(--global-link-color-hover);
   margin-right: 0.35rem;
 }
 

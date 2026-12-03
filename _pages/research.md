@@ -73,30 +73,6 @@ I also have a side interest in network algorithms/modeling, and computer securit
 
 
 <style>
-/* Venue badge */
-abbr.venue-badge {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 4px;
-  font-size: 0.8em;
-  font-weight: bold;
-  font-style: normal;
-  color: white;
-  vertical-align: middle;
-  margin-right: 3px;
-  white-space: nowrap;
-  text-decoration: none;
-}
-
-abbr.venue-badge a {
-  color: white;
-  text-decoration: none;
-}
-
-abbr.venue-badge a:hover {
-  text-decoration: underline;
-}
-
 /* Paper link buttons and abstract toggle: see "Publications" in assets/css/main.scss */
 
 

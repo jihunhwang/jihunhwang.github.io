@@ -4,8 +4,8 @@
     {
       "name": "Theoretical computer science and its applications to computer security and networks.",
       "keywords": [
-        "Information-theoretic cryptography: provable security of cryptographic primitives against information leakage (side-channel attacks).",
-        "Network architectures: mathematical modeling of challenged networks toward more reliable and scalable protocols."
+        "Information-theoretic cryptography: Provable resilience of quantum resistant cryptographic primitives against information leakage (side-channel) attacks.",
+        "Network architectures: Topological and geometric modeling of challenged networks toward more reliable and scalable protocols."
       ]
     }
   ],
@@ -42,8 +42,7 @@
       "endDate": "2019",
       "thesis": "Formation of Bursting Events in a Lattice Dynamical System",
       "advisor": "Panayotis Kevrekidis",
-      "committee": ["Efstathios Charalampidis"],
-      //"courses": []
+      "committee": ["Efstathios Charalampidis"]
     }
   ],
   "work": [
@@ -93,41 +92,3 @@
   "skills": [],
   "references": []
 }
-  // "teaching": [
-  //   {
-  //     "course": "Teaching experience 1",
-  //     "institution": "University 1, Department",
-  //     "date": "2014-01-01",
-  //     "role": "Undergraduate course",
-  //     "description": ""
-  //   }
-  // ]
-
-
-
-  // // Garbage can
-  // "basics": 
-  // {
-  //   "name": "Jihun Hwang",
-  //   "email": "none@example.org",
-  //   "phone": "",
-  //   "website": "https://academicpages.github.io",
-  //   "summary": "Currently employed at Red Brick University. Short biography for the left-hand sidebar",
-  //   "profiles": [
-  //     {
-  //       "network": "Google Scholar",
-  //       "username": "",
-  //       "url": "https://scholar.google.com/citations?user=PS_CX0AAAAAJ"
-  //     },
-  //     {
-  //       "network": "ORCID",
-  //       "username": "",
-  //       "url": "http://orcid.org/yourorcidurl"
-  //     },
-  //     {
-  //       "network": "GitHub",
-  //       "username": "academicpages",
-  //       "url": "https://github.com/academicpages"
-  //     }
-  //   ]
-  // },
