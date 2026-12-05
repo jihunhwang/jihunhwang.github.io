@@ -97,7 +97,7 @@
   </div>
   {% endif %}
 
-  {% assign cv_publications = site.data.publications_phd | concat: site.data.publications_side | where: "cv", true %}
+  {% assign cv_publications = site.data.publications | where: "cv", true %}
   {% if cv_publications.size > 0 %}
   <div class="cv-section">
     <h2>Selected Publications</h2>

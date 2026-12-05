@@ -23,14 +23,14 @@
     Our new preprint *Local Leakage Resilience of Multiplication-friendly Shamir
     Secret Sharing* is now [online](@paper)!
   refs:
-    paper: { data: publications_phd, title: "Local Leakage Resilience of Multiplication-friendly Shamir Secret Sharing", field: full_version }
+    paper: { data: publications, title: "Local Leakage Resilience of Multiplication-friendly Shamir Secret Sharing", field: full_version }
 
 - date: September 2026
   text: >-
     Our new preprint *Energy Estimation of the Hamming Slice and its Applications*
     is on [arXiv](@arxiv)!
   refs:
-    arxiv: { data: publications_phd, title: "Energy Estimation of the Hamming Slice and its Applications", field: arXiv }
+    arxiv: { data: publications, title: "Energy Estimation of the Hamming Slice and its Applications", field: arXiv }
 
 - date: August 2026
   text: >-
@@ -62,7 +62,7 @@
     [*Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage*](@paper)
     is accepted to [ITC 2026](https://itcrypto.github.io/2026/index.html)! See you there!
   refs:
-    paper: { data: publications_phd, title: "Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage", field: full_version }
+    paper: { data: publications, title: "Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage", field: full_version }
 
 - date: May 2026
   text: >-
@@ -80,7 +80,7 @@
     (*Edit*: the title is now *Beyond All-or-Nothing Corruption: Additive Secret
     Sharing under Hamming-Weight Leakage.*)
   refs:
-    paper: { data: publications_phd, title: "Beyond All-or-Nothing Corruption: Additive Secret Sharing under Hamming-Weight Leakage", field: full_version }
+    paper: { data: publications, title: "Beyond All-or-Nothing Corruption: Additive Secret Sharing under Hamming-Weight Leakage", field: full_version }
 
 # ---------------------------------------------------------------- 2025
 
@@ -104,7 +104,7 @@
     (*Edit*: the title is now *Resilience of Inner-Product Masking Scheme against
     Hamming Weight Leakage.*)
   refs:
-    paper: { data: publications_phd, title: "Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage", field: full_version }
+    paper: { data: publications, title: "Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage", field: full_version }
 
 - date: April 2025
   text: >-
@@ -148,8 +148,8 @@
     Big Sky, MT!<br>
     See our slides: Talk 1 ([clock sync](@talk1)) and Talk 2 ([modeling](@talk2)).
   refs:
-    talk1: { data: publications_side, title: "A Proposed Clock Synchronization Method for the Solar System Internet", field: slides }
-    talk2: { data: publications_side, title: "Multi-domain Routing in Delay Tolerant Networks", field: slides }
+    talk1: { data: publications, title: "A Proposed Clock Synchronization Method for the Solar System Internet", field: slides }
+    talk2: { data: publications, title: "Multi-domain Routing in Delay Tolerant Networks", field: slides }
 
 # ---------------------------------------------------------------- 2023
 

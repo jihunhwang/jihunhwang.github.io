@@ -32,9 +32,9 @@ $sidebar-screen-min-width   : 1024px;
     --global-nav-title-bg-color          : #{$gray};
     --global-bg-color                   : #fff;
     --global-footer-bg-color            : #f2f3f3;
-    --global-border-color               : #c4c9cd; // was $lighter-gray (#f2f3f3): borders and heading rules were nearly invisible on white
+    --global-border-color               : #a6a6a6; // all lines and borders; as visible on white as dark mode's #6b6b6b is on #202020
     --global-divider-strong-color       : #cccccc;
-    --global-dark-border-color          : #bdc1c4;
+    --global-dark-border-color          : #a6a6a6; // footer line: same as other lines
     --global-code-background-color      : #fafafa;
     --global-code-text-color            : #{$darker-gray};
     --global-fig-caption-color          : mix(#fff,  #{$dark-gray}, 25%);

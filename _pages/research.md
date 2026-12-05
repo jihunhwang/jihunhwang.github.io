@@ -3,7 +3,8 @@ title: Research
 # layout: splash
 author_profile: true
 permalink: /research/
-# toc: true
+toc: true
+toc_sticky: yes
 search: exclude
 sitemap: false
 ---
@@ -16,27 +17,58 @@ sitemap: false
 <!--
 Note for myself
 publication_list.html is under _includes
-publications_phd.yml and publications_side.yml are under _data
+publications.yml is under _data
 colleagues.yml is also under _data
 -->
 
-Papers that reflect my current primary research interest the best:
+{%- comment -%}
+  Topic filter. Topics come from the `topics:` list on each paper in publications.yml,
+  in the order they first appear. The buttons stay hidden without JavaScript.
+{%- endcomment -%}
+{% assign all_papers = site.data.publications %}
+{% assign topic_names = "" | split: "" %}
+{% for paper in all_papers %}{% for t in paper.topics %}{% unless topic_names contains t %}{% assign topic_names = topic_names | push: t %}{% endunless %}{% endfor %}{% endfor %}
+<div class="tag-filter pub-filter" role="group" aria-label="Filter papers by topic" hidden>
+  <button type="button" class="link-pill is-active" data-topic="" aria-pressed="true">All work <span class="tag-filter__count">{{ all_papers | size }}</span></button>
+  {%- for t in topic_names -%}
+    {%- assign c = 0 -%}
+    {%- for paper in all_papers -%}{%- if paper.topics contains t -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor %}
+  <button type="button" class="link-pill" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }} <span class="tag-filter__count">{{ c }}</span></button>
+  {%- endfor %}
+</div>
 
-{% include publication_list.html data_file="publications_phd" %}
+{% include publication_list.html data_file="publications" %}
 
-I also have a side interest in network algorithms/modeling, and computer security in general:
-{% assign prev_count = site.data["publications_phd"] | size | plus: 1 %}
-{% include publication_list.html data_file="publications_side"  start_num=prev_count %}
+<script>
+  (function () {
+    var bar = document.querySelector(".pub-filter");
+    if (!bar) { return; }
+    bar.hidden = false;
+    var buttons = bar.querySelectorAll("[data-topic]");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        var topic = button.getAttribute("data-topic");
+        buttons.forEach(function (b) {
+          b.classList.toggle("is-active", b === button);
+          b.setAttribute("aria-pressed", String(b === button));
+        });
+        document.querySelectorAll(".pub-list > li").forEach(function (li) {
+          li.hidden = !!topic && (" " + li.getAttribute("data-topics") + " ").indexOf(" " + topic + " ") === -1;
+        });
+      });
+    });
+  })();
+</script>
 
 
 
 
-## Coauthors
+## Collaborators
 
-#### People I collaborate(d) with
+#### People I publish(ed) with
 {: .quiet-label}
 
-{% assign all_papers = site.data.publications_phd | concat: site.data.publications_side %}
+{% assign all_papers = site.data.publications %}
 
 {% assign coauthors_all = "" | split: "," %}
 {% for paper in all_papers %}
@@ -64,7 +96,7 @@ I also have a side interest in network algorithms/modeling, and computer securit
   {% endfor %}
   <div class="collab-item">
   {% if person_url %}<a href="{{ person_url }}">{{ person }}</a>{% else %}{{ person }}{% endif %}
-  ({{ links }})
+  <span class="collab-refs">{{ links }}</span>
   </div>
 {% endfor %}
 </div>

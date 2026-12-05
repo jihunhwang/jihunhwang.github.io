@@ -13,6 +13,14 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   padding: 1rem 1rem;
   margin-bottom: 1rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+/* Hover: like the paper cards on the Research page, darken a little (light mode) or brighten a little (dark mode).
+   --card-hover-bg and --ui-border-color are defined in assets/css/main.scss. */
+.cv-section:hover {
+  background-color: var(--card-hover-bg);
+  border-color: var(--ui-border-color);
 }
 
 .cv-section > *:last-child {
@@ -224,10 +232,16 @@
   font-size: 0.85rem;
 }
 
+/* Coauthors, teaching institution, award category.
+   Light mode: #555 (7.5:1 on white); the theme's light grey #9ba1a6 was too faint. Dark mode keeps it. */
 .cv-item-subtitle {
-  color: var(--global-text-color-light);
+  color: #555;
   font-size: 0.9rem;
   margin-top: 0.15rem;
+}
+
+html[data-theme="dark"] .cv-item-subtitle {
+  color: var(--global-text-color-light);
 }
 
 .cv-item-detail {

@@ -169,6 +169,7 @@ include:
   - _pages
   - files
 exclude:
+  - Publications   # local copies of my papers, not part of the site
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

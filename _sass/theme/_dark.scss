@@ -39,9 +39,9 @@ html[data-theme="dark"] {
     --global-nav-title-bg-color         : #{$gray};
     --global-bg-color                   : #{$background};
     --global-footer-bg-color            : #{$background};
-    --global-border-color               : #{$light-gray};
+    --global-border-color               : #6b6b6b; // all lines and borders, like the Blog's year lines (was $light-gray, too bright)
     --global-divider-strong-color       : #6b6b6b;
-    --global-dark-border-color          : #{$background-light};
+    --global-dark-border-color          : #6b6b6b; // footer line: same as other lines
     --global-code-background-color      : #2d2d2d;
     --global-code-text-color            : #e0e0e0;
     --global-fig-caption-color          : #{$light-gray};

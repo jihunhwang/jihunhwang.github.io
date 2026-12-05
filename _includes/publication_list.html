@@ -3,7 +3,7 @@
 {% assign papers = site.data[include.data_file] %}
 {% for paper in papers %}
   {% assign paper_num = start | plus: forloop.index0 %}
-  <li id="paper-{{ paper_num }}">
+  <li id="paper-{{ paper_num }}" value="{{ paper_num }}" data-topics="{% for t in paper.topics %}{{ t | slugify }} {% endfor %}">
     <b>{{ paper.title }}</b><br>
     {% if paper.coauthors %}
     {% assign authors_count = paper.coauthors | size %}
@@ -36,7 +36,7 @@
     {% if paper.ECCC %}<a class="link-pill" href="{{ paper.ECCC }}"><i class="fas fa-file-pdf"></i>ECCC</a>{% endif %}
     {% if paper.NTRS %}<a class="link-pill" href="{{ paper.NTRS }}"><i class="fas fa-file-pdf"></i>NTRS</a>{% endif %}
     {% if paper.poster %}<a class="link-pill" href="{{ paper.poster }}"><i class="fas fa-image"></i>Poster{% if paper.poster_venue %} ({{ paper.poster_venue }}){% endif %}</a>{% endif %}
-    {% if paper.doi %}<a class="link-pill" href="https://doi.org/{{ paper.doi }}"><i class="fas fa-link"></i>DOI</a>{% endif %}
+    {% if paper.doi %}<a class="link-pill" href="https://doi.org/{{ paper.doi }}"><i class="ai ai-doi"></i>DOI</a>{% endif %}
     {% if paper.slides %}<a class="link-pill" href="{{ paper.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
     {% if paper.demo %}<a class="link-pill" href="{{ paper.demo }}"><i class="fas fa-play"></i>Demo</a>{% endif %}
     {% if paper.github %}<a class="link-pill" href="{{ paper.github }}"><i class="fab fa-github"></i>GitHub</a>{% endif %}

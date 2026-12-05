@@ -99,7 +99,7 @@ details .highlight pre {
 
 :root {
   --ui-border-color: #80868b;                     // button and tag outlines, abstract bar (3.7:1 on white)
-  --ui-divider-color: #d6dadd;                     // timeline row separators, a step lighter than borders
+  --ui-divider-color: var(--global-border-color);  // timeline / publication row separators: same as all other lines
 }
 
 html[data-theme="dark"] {
@@ -120,9 +120,53 @@ html[data-theme="dark"] {
    (_includes/publication_list.html, talk_list.html, talk_list_inclass.html)
 ----------------------------- */
 
-.pub-list > li {
-  margin-bottom: 0.9em;
+// Each paper as a card: rounded box with a thin border. The list's own number (counter(list-item), not
+// written in the page) hangs in its own column at the card's left, like a bullet; the text lines up to its right.
+// Each <li> carries its position as `value`, so numbers stay correct when the topic filter hides papers.
+// On hover the card darkens a little (light mode) or brightens a little (dark mode), and its border strengthens.
+:root {
+  --card-hover-bg: rgba(0, 0, 0, 0.035);
+  --pub-number-color: var(--global-archive-subtitle-color);   // #6b6b6b
 }
+
+html[data-theme="dark"] {
+  --card-hover-bg: rgba(255, 255, 255, 0.05);
+  --pub-number-color: #808080;
+}
+
+.pub-list {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.pub-list > li {
+  position: relative;
+  margin-bottom: 0.75em;
+  padding: 0.7em 0.95em 0.7em 2.7em;   // left padding = room for the number column
+  border: 1px solid var(--global-border-color);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);   // same soft shade as the CV cards (.cv-section)
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+
+  &:hover {
+    border-color: var(--ui-border-color);
+    background-color: var(--card-hover-bg);
+  }
+
+  &::before {
+    content: counter(list-item) ".";
+    position: absolute;
+    font-size: 0.85em;                  // a little smaller than the title
+    // em values below are relative to that smaller size: they match the card's 0.95em left padding and
+    // 1.5 line height; top is the 0.7em top padding plus ~2px so the smaller number sits on the title's baseline
+    top: 0.95em;
+    left: 1.1176em;
+    line-height: 1.7647;
+    color: var(--pub-number-color);     // dimmer than the title text, in both themes
+  }
+}
+
 
 // Talks: date/buttons row sits close under the venue, with more room before the next talk
 .talk-list > li {
@@ -763,3 +807,37 @@ html[data-theme="dark"] .social-icons .fa-github {
 .author__urls:after {
   border-color: var(--global-bg-color) transparent;
 }
+
+// Research page coauthor index: the "([7], [8])" paper numbers after each name, small and grey
+// (still links to the papers; they take the hover colour like other links).
+.collab-refs {
+  font-size: 0.8em;
+  color: var(--global-archive-subtitle-color);
+
+  a,
+  a:visited {
+    color: inherit;
+  }
+}
+
+// Less space between a page's title and a heading that starts its content (e.g. "Publications" on Research)
+.page__content > h2:first-child,
+.page__content > aside.sidebar__right:first-child + h2 {
+  margin-top: 0.5em;
+}
+
+
+
+// Research page topic filter (_pages/research.md): hidden papers
+.pub-list > li[hidden] {
+  display: none;
+}
+
+// Research and Talks pages: buttons, venue badges and talk dates a little larger than elsewhere (0.8em)
+.pub-list .link-pill,
+.pub-list abbr.venue-badge,
+.talk-list .link-pill,
+.talk-list .meta-date {
+  font-size: 0.875em;
+}
+
