@@ -24,6 +24,14 @@ layout: compress
     <div id="main" role="main">
       {% include sidebar.html %}
       <div class="page">
+        {% if page.toc %}
+          <aside class="sidebar__right {% if page.toc_sticky %}sticky{% endif %}">
+            <nav class="toc">
+              <header><h4 class="nav__title"><i class="fas fa-{{ page.toc_icon | default: 'file-alt' }}"></i> {{ page.toc_label | default: site.data.ui-text[site.locale].toc_label | default: "On this page" }}</h4></header>
+              {% include toc.html html=content h_min=2 h_max=2 class="toc__menu" skip_no_ids=true %}
+            </nav>
+          </aside>
+        {% endif %}
         {{ content }}
       </div>
     </div>

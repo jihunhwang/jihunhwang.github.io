@@ -28,12 +28,30 @@ colleagues.yml is also under _data
 {% assign all_papers = site.data.publications %}
 {% assign topic_names = "" | split: "" %}
 {% for paper in all_papers %}{% for t in paper.topics %}{% unless topic_names contains t %}{% assign topic_names = topic_names | push: t %}{% endunless %}{% endfor %}{% endfor %}
+{%- comment -%}
+  Button rows: "All work" on its own row, then the topics listed in `main_topics` (in this order),
+  then every other topic (in order of first appearance, including any new topic you add later).
+{%- endcomment -%}
+{% assign main_topics = "Leakage-resilient cryptography|Additive combinatorics|Computer security" | split: "|" %}
+{% assign other_topics = "" | split: "" %}
+{% for t in topic_names %}{% unless main_topics contains t %}{% assign other_topics = other_topics | push: t %}{% endunless %}{% endfor %}
 <div class="tag-filter pub-filter" role="group" aria-label="Filter papers by topic" hidden>
-  <button type="button" class="link-pill is-active" data-topic="" aria-pressed="true">All work <span class="tag-filter__count">{{ all_papers | size }}</span></button>
-  {%- for t in topic_names -%}
-    {%- assign c = 0 -%}
-    {%- for paper in all_papers -%}{%- if paper.topics contains t -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor %}
-  <button type="button" class="link-pill" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }} <span class="tag-filter__count">{{ c }}</span></button>
+  <div class="pub-filter__row">
+    <button type="button" class="link-pill is-active" data-topic="" aria-pressed="true">All work (sorted chronologically) <span class="tag-filter__count">{{ all_papers | size }}</span></button>
+  </div>
+  {%- assign topic_rows = "" | split: "" | push: main_topics | push: other_topics -%}
+  {%- for row in topic_rows -%}
+  {%- if row.size > 0 %}
+  <div class="pub-filter__row">
+    {%- for t in row -%}
+      {%- assign c = 0 -%}
+      {%- for paper in all_papers -%}{%- if paper.topics contains t -%}{%- assign c = c | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      {%- if c > 0 %}
+    <button type="button" class="link-pill" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }} <span class="tag-filter__count">{{ c }}</span></button>
+      {%- endif -%}
+    {%- endfor %}
+  </div>
+  {%- endif -%}
   {%- endfor %}
 </div>
 

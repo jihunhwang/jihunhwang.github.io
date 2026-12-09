@@ -11,45 +11,55 @@
     with
     {% for author in paper.coauthors %}
       {% assign url = site.data.people[author] %}{% if url %}<a class="author-link" href="{{ url }}">{{ author }}</a>{% else %}{{ author }}{% endif %}{% if forloop.index0 < second_last_index %},{% elsif forloop.index0 == second_last_index %}, and{% endif %}{% endfor %}<br>{% endif %}
+    {%- comment -%}
+      One row per venue: badge, then that venue's links and abstract.
+      A paper with a `venues:` list gets one row per venue (each venue can have its own poster, abstract, ...);
+      otherwise the paper itself is the only "venue" and its own fields are used.
+    {%- endcomment -%}
+    {%- if paper.venues -%}{%- assign venue_entries = paper.venues -%}{%- else -%}{%- assign venue_entries = "" | split: "" | push: paper -%}{%- endif -%}
+    {%- for v in venue_entries -%}
+    {%- assign abs_id = "abstract-" | append: paper_num -%}
+    {%- if paper.venues -%}{%- assign abs_id = abs_id | append: "-" | append: forloop.index -%}{%- endif %}
     <div class="meta-row">
-    {%- if paper.abbr -%}
-      {%- assign venue_info = site.data.venues[paper.abbr] -%}
+    {%- if v.abbr -%}
+      {%- assign venue_info = site.data.venues[v.abbr] -%}
       {%- if venue_info -%}
         {%- assign badge_color = venue_info.color | default: '#555555' -%}
         {%- assign badge_color_light = venue_info.color_light | default: badge_color -%}
-        {%- assign badge_url = paper.venue_url | default: venue_info.url -%}
+        {%- assign badge_url = v.venue_url | default: venue_info.url -%}
         <abbr class="venue-badge" style="--venue-color: {{ badge_color }}; --venue-color-light: {{ badge_color_light }};">
           {%- if badge_url -%}
-            <a class="venue-link" href="{{ badge_url }}">{{ paper.venue }}</a>
+            <a class="venue-link" href="{{ badge_url }}">{{ v.venue }}</a>
           {%- else -%}
-            {{ paper.venue }}
+            {{ v.venue }}
           {%- endif -%}
         </abbr>
       {%- endif -%}
     {%- else -%}
-      <b>{{ paper.venue }}</b>
+      <b>{{ v.venue }}</b>
     {%- endif %}
-    {% if paper.pdf %}<a class="link-pill" href="{{ paper.pdf }}"><i class="fas fa-file-pdf"></i>PDF</a>{% endif %}
-    {% if paper.full_version %}<a class="link-pill" href="{{ paper.full_version }}"><i class="fas fa-file-pdf"></i>Full version</a>{% endif %}
-    {% if paper.ePrint %}<a class="link-pill" href="{{ paper.ePrint }}"><i class="fas fa-file-pdf"></i>ePrint</a>{% endif %}
-    {% if paper.arXiv %}<a class="link-pill" href="{{ paper.arXiv }}"><i class="fas fa-file-pdf"></i>arXiv</a>{% endif %}
-    {% if paper.ECCC %}<a class="link-pill" href="{{ paper.ECCC }}"><i class="fas fa-file-pdf"></i>ECCC</a>{% endif %}
-    {% if paper.NTRS %}<a class="link-pill" href="{{ paper.NTRS }}"><i class="fas fa-file-pdf"></i>NTRS</a>{% endif %}
-    {% if paper.poster %}<a class="link-pill" href="{{ paper.poster }}"><i class="fas fa-image"></i>Poster{% if paper.poster_venue %} ({{ paper.poster_venue }}){% endif %}</a>{% endif %}
-    {% if paper.doi %}<a class="link-pill" href="https://doi.org/{{ paper.doi }}"><i class="ai ai-doi"></i>DOI</a>{% endif %}
-    {% if paper.slides %}<a class="link-pill" href="{{ paper.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
-    {% if paper.demo %}<a class="link-pill" href="{{ paper.demo }}"><i class="fas fa-play"></i>Demo</a>{% endif %}
-    {% if paper.github %}<a class="link-pill" href="{{ paper.github }}"><i class="fab fa-github"></i>GitHub</a>{% endif %}
-    {% if paper.video %}<a class="link-pill" href="{{ paper.video }}"><i class="fas fa-video"></i>Video</a>{% endif %}
-    {% if paper.abstract %}<button type="button" class="link-pill abstract-toggle" aria-expanded="false" aria-controls="abstract-{{ paper_num }}"><i class="fas fa-chevron-down"></i>Abstract</button>{% endif %}
+    {% if v.pdf %}<a class="link-pill" href="{{ v.pdf }}"><i class="fas fa-file-pdf"></i>PDF</a>{% endif %}
+    {% if v.full_version %}<a class="link-pill" href="{{ v.full_version }}"><i class="fas fa-file-pdf"></i>Full version</a>{% endif %}
+    {% if v.ePrint %}<a class="link-pill" href="{{ v.ePrint }}"><i class="fas fa-file-pdf"></i>ePrint</a>{% endif %}
+    {% if v.arXiv %}<a class="link-pill" href="{{ v.arXiv }}"><i class="fas fa-file-pdf"></i>arXiv</a>{% endif %}
+    {% if v.ECCC %}<a class="link-pill" href="{{ v.ECCC }}"><i class="fas fa-file-pdf"></i>ECCC</a>{% endif %}
+    {% if v.NTRS %}<a class="link-pill" href="{{ v.NTRS }}"><i class="fas fa-file-pdf"></i>NTRS</a>{% endif %}
+    {% if v.poster %}<a class="link-pill" href="{{ v.poster }}"><i class="fas fa-image"></i>Poster{% if v.poster_venue %} ({{ v.poster_venue }}){% endif %}</a>{% endif %}
+    {% if v.doi %}<a class="link-pill" href="https://doi.org/{{ v.doi }}"><i class="ai ai-doi"></i>DOI</a>{% endif %}
+    {% if v.slides %}<a class="link-pill" href="{{ v.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
+    {% if v.demo %}<a class="link-pill" href="{{ v.demo }}"><i class="fas fa-play"></i>Demo</a>{% endif %}
+    {% if v.github %}<a class="link-pill" href="{{ v.github }}"><i class="fab fa-github"></i>GitHub</a>{% endif %}
+    {% if v.video %}<a class="link-pill" href="{{ v.video }}"><i class="fas fa-video"></i>Video</a>{% endif %}
+    {% if v.abstract %}<button type="button" class="link-pill abstract-toggle" aria-expanded="false" aria-controls="{{ abs_id }}"><i class="fas fa-chevron-down"></i>Abstract</button>{% endif %}
     </div>
-    {% if paper.abstract %}
-    <div class="abstract-panel is-collapsed" id="abstract-{{ paper_num }}">
-      {% for paragraph in paper.abstract %}
+    {% if v.abstract %}
+    <div class="abstract-panel is-collapsed" id="{{ abs_id }}">
+      {% for paragraph in v.abstract %}
         <p>{{ paragraph }}</p>
       {% endfor %}
     </div>
     {% endif %}
+    {%- endfor %}
   </li>
 {% endfor %}
 </ol>

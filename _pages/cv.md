@@ -2,6 +2,8 @@
 title: CV
 permalink: /cv/
 layout: cv-layout
+toc: true
+toc_sticky: yes
 author_profile: true
 search: exclude
 sitemap: false

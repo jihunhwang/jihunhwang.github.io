@@ -33,6 +33,10 @@ ICII:
 Preprint:
   color: "#636363"
 
+ASEE:
+  url: "https://www.asee.org/"
+  color: "#8B1E3F"
+
 INSTEMED:
   url: "https://education.purdue.edu/research/centers-and-institutes/catalyst/indiana-stem-ed-conference/"
   color: "#725932"        # dark mode: a little darker than the light-mode colour

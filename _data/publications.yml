@@ -40,7 +40,7 @@
     - 'Our proof uses Fourier energy to bound insecurity, contracting it by ${n^{-1/2}}$ per share. We identify Bernoulli dynamics as the broader mechanism underlying Faust et al.&#8217;s exact binary rotation phenomenon and extend the analysis to near-dyadic moduli. For the lower bounds, we identify Fourier modes that retain information about the secret. The estimates rely on spectral estimates obtained from generating functions and Cauchy&#8217;s coefficient formula.'
 
 - title: "Energy Estimation of the Hamming Slice and its Applications"
-  topics: ["Leakage-resilient cryptography", "Additive combinatorics"]
+  topics: ["Additive combinatorics"]
   coauthors:
     - "Aniruddha Biswas"
     - "Hemanta Maji"
@@ -56,6 +56,40 @@
       $$E(S_w)=\frac{|S_w|^4}{|R|}+ \mathcal{O}\left(|R|^3n^{-3} \right),$$
       which holds uniformly in $w$. The error term is optimal in order, with a matching lower bound for $w=\lfloor n/2+\sqrt{n} \rfloor$. It follows that triple sums of arbitrary unit dilates have asymptotically uniform representation counts when $\prod_{j=1}^{3} |S_{w_j}| /\left( |R| n^{-3/5}\right)^3\to\infty$, and that double sums have asymptotically full support when $|S_{w_1}| |S_{w_2}| / \left( |R| n^{-3/4}\right)^2\to\infty$. In the proof, modular collisions are represented using a cyclic binary carry automaton; this appears to be a novel approach in this area of problems.'
 
+
+- title: "PlantPals: Precision Agriculture, More Precise with Fewer Computers"
+  topics: ["STEM education"]
+  coauthors:
+    - "Deliya Kuleshova"
+    - "Andrew Daniels"
+    - "Kathy Daniels"
+    - "Yury Kuleshov"
+    - "Yaguang Zhang"
+    - "Anne Lucietto"
+  # Accepted at more than one venue: one row per venue (badge + that venue's links and abstract), in this order.
+  # Each venue takes the same fields a paper does (venue, venue_full, abbr, venue_url, poster, slides, abstract, ...).
+  venues:
+    - venue: "ASEE 2027"
+      venue_full: "2027 ASEE Annual Conference & Exposition"
+      abbr: "ASEE"
+      venue_url: "https://www.asee.org/events/Conferences-and-Meetings/2027-Annual-Conference-Exposition"
+      abstract:
+        - 'Precision agriculture is becoming essential to modern farming, and it is slowly-yet-steadily making its way into K-12 STEM classrooms. Many existing agricultural curricula, however, focus mainly on data collection, with little attention to data quality, data presentation, and automated control.'
+        - 'We address this gap with PlantPals, a low-infrastructure, interdisciplinary K-12 curriculum that integrates agricultural science, electrical engineering, and computer science, in which students learn not only to collect agricultural data, but also judge its reliability and make it useful for both machines and people.'
+        - 'The curriculum begins with biological foundations on what plants need and what soil provides them. Students then build and calibrate their own sensors, examining how accurate and trustworthy the resulting data is. Next, they apply user interface and user experience (UI/UX) design to decide which information a farmer actually needs to see, a natural extension of data reliability in an age of information overload. Finally, they develop algorithms that turn sensor data into automated decisions. A soil moisture sensor driving an automated irrigation system serves as the worked example, and suggested capstone projects extend the same process to other sensors and agricultural tasks.'
+        - 'PlantPals also comes with CodePals, a browser-based Arduino development environment that allows teachers to review student code in real time. CodePals is light enough to run on a teacher&#8217;s laptop as the server, allowing schools without a dedicated computer lab, central server, or public internet to offer students hands-on interactive programming experience without PC, even on iPads or Chromebooks. Paired with reusable $50-per-student Arduino kits, this lowers the barriers that keep many schools from teaching computing.'
+        - 'The curriculum is grounded in the 5E Instructional Model and project-based learning, and aligns with NGSS, NCTM, CSTA, and agricultural education standards.'
+    - venue: "INSTEMED 2027"
+      venue_full: "2027 Indiana STEM Education Conference"
+      abbr: "INSTEMED"
+      venue_url: "https://education.purdue.edu/research/centers-and-institutes/catalyst/indiana-stem-ed-conference/"
+      poster: "https://docs.lib.purdue.edu/sydag/2026/posters/8/"
+      poster_venue: "SyDAg"
+      abstract:
+        - 'Precision agriculture is actively entering agriculture curriculums as the future of farming. However, prior works center on agricultural data collection, not the trustworthiness and utility of that data.'
+        - 'PlantPals, an interdisciplinary ready-to-deploy course in precision agriculture, bridges this gap. Beginning with plants&#8217; biological needs and characteristics, it establishes trustworthiness through sensor calibrations with number sense activities, and closes by turning the data into automations via decision-making algorithms. Students build and program an Arduino soil moisture sensor and automated irrigation system using a provided installation-free browser-based compiler.'
+        - 'PlantPals aligns with NGSS and CSTA PK-12 standards, and the 5E instructional model.'
+  cv: false
 
 - title: "Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage"
   topics: ["Leakage-resilient cryptography"]
@@ -94,28 +128,6 @@
     - "In this work, we focus on Shamir’s scheme over prime fields, where every share is required to reconstruct the secret. We investigate the security of these schemes against single-bit probes into shares stored in their native binary representation. Technical analysis is particularly challenging when dealing with Reed-Solomon codewords over prime fields, as observed recently in the code repair literature. Furthermore, ensuring the statistical independence of the leakage from the secret necessitates the elimination of any subtle correlations between them. "
     - "In this context, we present: 1) An efficient algorithm to classify evaluation places as secure or vulnerable against the least-significant-bit leakage. 2) Modulus choices where the classifier above extends to any single-bit probe per share. 3) Explicit modulus choices and secure evaluation places for them.  On the way, we discover new bit-probing attacks on Shamir’s scheme, revealing surprising correlations between the leakage and the secret, leading to vulnerabilities when choosing evaluation places naïvely."
     - "Our results rely on new techniques to analyze the security of secret-sharing schemes against side-channel threats. We connect their leakage resilience to the orthogonality of square wave functions, which, in turn, depends on the 2-adic valuation of rational approximations. These techniques, novel to the security analysis of secret sharings, can potentially be of broader interest."
-
-- title: "PlantPals: Making K-12 Lessons in Precision Agriculture More Precise"
-  topics: ["STEM education"]
-  coauthors:
-    - "Deliya Kuleshova"
-    - "Andrew Daniels"
-    - "Kathy Daniels"
-    - "Yury Kuleshov"
-    - "Yaguang Zhang"
-    - "Anne Lucietto"
-  poster: "https://docs.lib.purdue.edu/sydag/2026/posters/8/"
-  poster_venue: "SyDAg"
-  venue: "INSTEMED 2027"
-  venue_full: "2027 Indiana STEM Education Conference"
-  abbr: "INSTEMED"
-  venue_url: "https://education.purdue.edu/research/centers-and-institutes/catalyst/indiana-stem-ed-conference/"
-  cv: false
-  abstract:
-    - 'Precision agriculture is actively entering agriculture curriculums as the future of farming. However, prior works center on agricultural data collection, not the trustworthiness and utility of that data.'
-    - 'PlantPals, an interdisciplinary ready-to-deploy course in precision agriculture, bridges this gap. Beginning with plants&#8217; biological needs and characteristics, it establishes trustworthiness through sensor calibrations with number sense activities, and closes by turning the data into automations via decision-making algorithms. Students build and program an Arduino soil moisture sensor and automated irrigation system using a provided installation-free browser-based compiler.'
-    - 'PlantPals aligns with NGSS and CSTA PK-12 standards, and the 5E instructional model.'
-
 
 - title: "Towards Practical Clock Synchronization in the Solar System Internet"
   topics: ["Network algorithms & modeling"]

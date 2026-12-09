@@ -841,3 +841,35 @@ html[data-theme="dark"] .social-icons .fa-github {
   font-size: 0.875em;
 }
 
+// Papers with several venues (one row per venue): a little more space between the venue rows
+.pub-list .meta-row + .meta-row,
+.pub-list .abstract-panel + .meta-row {
+  margin-top: 0.6em;
+}
+
+// "On this page" box: on hover the theme fills an item with the hover colour, so its text must contrast with
+// that fill (like the buttons: white on magenta in light mode, dark on blue in dark mode). !important because the
+// site-wide link hover rule above (.page__content a:not(...):hover) would otherwise turn the text the fill colour.
+.toc__menu a:hover,
+.toc__menu a:focus-visible {
+  color: var(--global-bg-color) !important;
+}
+
+// Words in a heading that should not appear in the "On this page" box, e.g. "Selected" in CV section titles
+// (<h2><span class="toc-hide">Selected </span>Publications</h2> -> box shows just "Publications")
+.toc__menu .toc-hide {
+  display: none;
+}
+
+// Research page topic filter: buttons in rows (All work / main topics / other topics), each row wrapping on its own
+.pub-filter {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pub-filter__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+}
+
