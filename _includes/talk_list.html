@@ -10,6 +10,7 @@
       {% if talk.slides %}<a class="link-pill" href="{{ talk.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
       {% if talk.annotated_slides %}<a class="link-pill" href="{{ talk.annotated_slides }}"><i class="fas fa-highlighter"></i>Annotated slides</a>{% endif %}
       {% if talk.notes %}<a class="link-pill" href="{{ talk.notes }}"><i class="fas fa-file-lines"></i>Notes</a>{% endif %}
+      {% if talk.video %}<a class="link-pill" href="{{ talk.video }}"><i class="fas fa-video"></i>Video</a>{% endif %}
       {% if talk.event_url %}<a class="link-pill" href="{{ talk.event_url }}"><i class="fas fa-calendar"></i>Event page</a>{% endif %}
       {% if talk.abstract %}<button type="button" class="link-pill abstract-toggle" aria-expanded="false" aria-controls="{{ abstract_id }}"><i class="fas fa-chevron-down"></i>Abstract</button>{% endif %}
     </div>

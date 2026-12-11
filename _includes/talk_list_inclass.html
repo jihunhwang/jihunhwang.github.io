@@ -3,23 +3,6 @@
 {% for talk in talks %}
 <li>
   {% if talk.title %}<b>{{ talk.title }}</b>{% endif %}
-  <div class="meta-row">
-    {% if talk.date %}<span class="meta-date">{{ talk.date }}</span>{% endif %}
-    {% if talk.slides %}<a class="link-pill" href="{{ talk.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
-    {% if talk.notes %}<a class="link-pill" href="{{ talk.notes }}"><i class="fas fa-file-lines"></i>Notes</a>{% endif %}
-    {% if talk.link %}<a class="link-pill" href="{{ talk.link }}"><i class="fas fa-link"></i>Link</a>{% endif %}
-    {% if talk.video %}<a class="link-pill" href="{{ talk.video }}"><i class="fas fa-video"></i>Video</a>{% endif %}
-  </div>
-  {% if talk.title2 %}
-  <div class="talk-second">
-    <b>{{ talk.title2 }}</b>
-    <div class="meta-row">
-      {% if talk.date2 %}<span class="meta-date">{{ talk.date2 }}</span>{% endif %}
-      {% if talk.slides2 %}<a class="link-pill" href="{{ talk.slides2 }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
-      {% if talk.notes2 %}<a class="link-pill" href="{{ talk.notes2 }}"><i class="fas fa-file-lines"></i>Notes</a>{% endif %}
-    </div>
-  </div>
-  {% endif %}
   {% capture venue_line %}
     {% if talk.venue_prefix %}{{ talk.venue_prefix }}{% endif %}
     {% if talk.venue_url %}<a href="{{ talk.venue_url }}">{{ talk.venue }}</a>
@@ -39,6 +22,23 @@
     {% endif %}
   {% endcapture %}
   <div class="talk-venue">{{ venue_line | strip }}.</div>
+  <div class="meta-row">
+    {% if talk.date %}<span class="meta-date">{{ talk.date }}</span>{% endif %}
+    {% if talk.slides %}<a class="link-pill" href="{{ talk.slides }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
+    {% if talk.notes %}<a class="link-pill" href="{{ talk.notes }}"><i class="fas fa-file-lines"></i>Notes</a>{% endif %}
+    {% if talk.link %}<a class="link-pill" href="{{ talk.link }}"><i class="fas fa-link"></i>Link</a>{% endif %}
+    {% if talk.video %}<a class="link-pill" href="{{ talk.video }}"><i class="fas fa-video"></i>Video</a>{% endif %}
+  </div>
+  {% if talk.title2 %}
+  <div class="talk-second">
+    <b>{{ talk.title2 }}</b>
+    <div class="meta-row">
+      {% if talk.date2 %}<span class="meta-date">{{ talk.date2 }}</span>{% endif %}
+      {% if talk.slides2 %}<a class="link-pill" href="{{ talk.slides2 }}"><i class="fas fa-person-chalkboard"></i>Slides</a>{% endif %}
+      {% if talk.notes2 %}<a class="link-pill" href="{{ talk.notes2 }}"><i class="fas fa-file-lines"></i>Notes</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
 </li>
 {% endfor %}
 </ul>

@@ -40,6 +40,7 @@
     {%- endif %}
     {% if v.pdf %}<a class="link-pill" href="{{ v.pdf }}"><i class="fas fa-file-pdf"></i>PDF</a>{% endif %}
     {% if v.full_version %}<a class="link-pill" href="{{ v.full_version }}"><i class="fas fa-file-pdf"></i>Full version</a>{% endif %}
+    {% if v.older_version %}<a class="link-pill" href="{{ v.older_version }}"><i class="fas fa-file-pdf"></i>Older version</a>{% endif %}
     {% if v.ePrint %}<a class="link-pill" href="{{ v.ePrint }}"><i class="fas fa-file-pdf"></i>ePrint</a>{% endif %}
     {% if v.arXiv %}<a class="link-pill" href="{{ v.arXiv }}"><i class="fas fa-file-pdf"></i>arXiv</a>{% endif %}
     {% if v.ECCC %}<a class="link-pill" href="{{ v.ECCC }}"><i class="fas fa-file-pdf"></i>ECCC</a>{% endif %}

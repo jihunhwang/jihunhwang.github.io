@@ -1,3 +1,17 @@
+- title: "When Masks Leak Their Weight: From Additive Sharing to Learning with Physical Rounding"
+  venue: "59th ACM Symposium on Theory of Computing"
+  venue_short: "STOC 2027, submission talk"
+  venue_url: "https://acm-stoc.org/stoc2027/"
+  date: "Nov 16th, 2026"
+  slides: "https://drive.google.com/file/d/1Gbz7-lTRiJvuPSFxWumB2vCGedM0at6V/view?usp=sharing"
+  video: "https://drive.google.com/file/d/1mAEGHgAuuZyCQEORor7URiDl5Ou8eGab/view?usp=sharing"
+  cv: false
+  abstract:
+    - 'Learning with Physical Rounding (LWPR) builds physical leakage into a learning problem: recovering a secret matrix $M$ should remain hard given public inputs $r$ and the leakage of the fresh keys $M(r,1)$. Masked implementations of these keys leak more: we show that when each mask share leaks its Hamming weight, this extra leakage can be simulated from ordinary LWPR samples, so LWPR hardness carries over.'
+    - 'The core question concerns additive secret sharing over $\mathbb{Z}/N\mathbb{Z}$ when each share leaks its Hamming weight. Faust, Masure, Micheli, Orlt, and Standaert (EUROCRYPT 2024) proved that the distinguishing advantage is $\ll_k n^{-k/4+1}$, but only for Mersenne moduli $N=2^n-1$ with prime exponent $n$, giving security from $k \geq 5$ shares. For every modulus with $\lvert N-2^n\rvert\leq 2^n/n$ and every fixed $k\geq3$, we prove that the distinguishing advantage is $\ll_k n^{-k/2+5/4}$, even when the last share is revealed in full; two shares are insecure for every modulus. Our lower bounds show that the coefficient $1/2$ of $k$ in the exponent is optimal, and for Mersenne moduli with an even number $k\geq4$ of shares, our upper and lower bounds match up to a $\log n$ factor.'
+    - 'For an input batch fixed before preprocessing, we mask $M$ once and use fresh masks for each output. The Hamming-weight leakage of an execution with $V$ masked values is then simulable with statistical loss $\min\{V n^{-k/2+5/4},\, \sqrt{V}\, n^{-k/2+3/2}\}$, up to constants depending on $k$; for instance, four shares support $V=o(n)$. The same preprocessing and simulation argument extends to batches of fixed public linear computations.'
+    - 'Our upper bounds contract a Fourier energy by a factor of $n^{-1/2}$ per share. Beyond Mersenne moduli, the exact binary-rotation symmetry is replaced by Bernoulli doubling dynamics, and the spectral estimates for Hamming slices of $\mathbb{Z}/N\mathbb{Z}$ come from generating functions and Cauchy&#8217;s coefficient formula.'
+
 - title: "Resilience of Inner-Product Masking Scheme against Hamming Weight Leakage"
   venue: "7th Conference on Information-Theoretic Cryptography"
   venue_short: "ITC 2026"

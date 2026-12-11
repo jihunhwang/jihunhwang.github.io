@@ -77,10 +77,10 @@
     Our new preprint *Beyond Threshold Security: Additive Secret Sharing under
     Hamming-Weight Leakage* is now [online](@paper)!
   note: >-
-    (*Edit*: the title is now *Beyond All-or-Nothing Corruption: Additive Secret
-    Sharing under Hamming-Weight Leakage.*)
+    (*Edit*: the title is now *When Masks Leak Their Weight: From Additive Sharing
+    to Learning with Physical Rounding.*)
   refs:
-    paper: { data: publications, title: "Beyond All-or-Nothing Corruption: Additive Secret Sharing under Hamming-Weight Leakage", field: full_version }
+    paper: { data: publications, title: "When Masks Leak Their Weight: From Additive Sharing to Learning with Physical Rounding", field: older_version }
 
 # ---------------------------------------------------------------- 2025
 
