@@ -873,3 +873,9 @@ html[data-theme="dark"] .social-icons .fa-github {
   gap: 0.4em;
 }
 
+// Profile picture: always a circle, even when the image isn't square (crops to the centre)
+.author__avatar img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+

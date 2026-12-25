@@ -30,11 +30,12 @@ colleagues.yml is also under _data
 {% for paper in all_papers %}{% for t in paper.topics %}{% unless topic_names contains t %}{% assign topic_names = topic_names | push: t %}{% endunless %}{% endfor %}{% endfor %}
 {%- comment -%}
   Button rows: "All work" on its own row, then the topics listed in `main_topics` (in this order),
-  then every other topic (in order of first appearance, including any new topic you add later).
+  then every other topic (in order of first appearance, including any new topic you add later), with "STEM education" always last.
 {%- endcomment -%}
-{% assign main_topics = "Leakage-resilient cryptography|Additive combinatorics|Computer security" | split: "|" %}
+{% assign main_topics = "Leakage-resilient cryptography|Computer security|Additive combinatorics" | split: "|" %}
 {% assign other_topics = "" | split: "" %}
-{% for t in topic_names %}{% unless main_topics contains t %}{% assign other_topics = other_topics | push: t %}{% endunless %}{% endfor %}
+{% for t in topic_names %}{% unless main_topics contains t or t == "STEM education" %}{% assign other_topics = other_topics | push: t %}{% endunless %}{% endfor %}
+{% if topic_names contains "STEM education" %}{% assign other_topics = other_topics | push: "STEM education" %}{% endif %}
 <div class="tag-filter pub-filter" role="group" aria-label="Filter papers by topic" hidden>
   <div class="pub-filter__row">
     <button type="button" class="link-pill is-active" data-topic="" aria-pressed="true">All work (sorted chronologically) <span class="tag-filter__count">{{ all_papers | size }}</span></button>

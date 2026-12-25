@@ -53,7 +53,7 @@
   venue: "Preprint"
   venue_full: "Preprint"
   abbr: "Preprint"
-  cv: true
+  cv: false
   abstract:
     - 'Let $R=\mathbb{Z}/(2^n-1)\mathbb{Z}$, where $n\geq 3$, and let $S_w\subseteq R$ be the residues whose canonical $n$-digit binary expansion has Hamming weight $w$. We obtain, in particular, an asymptotic formula for the additive energy of $S_w$ 
       $$E(S_w)=\frac{|S_w|^4}{|R|}+ \mathcal{O}\left(|R|^3n^{-3} \right),$$
@@ -217,7 +217,7 @@
     - "We construct an approach to temporal hypergraphs to simultaneously model unicast, multicast, and broadcast, using the language of scheme theory, and then consider DTN network coding as a way to achieve network-level computation and organization. The paper concludes with a discussion and ideas for future work."
 
 - title: "Bundle Protocol version 7 Implementation with Configurable Faulty Network and Evaluation"
-  topics: ["Network algorithms & modeling"]
+  topics: ["Network protocols"]
   coauthors:
     - "Aidan Casey"
     - "Ethan Dickey"

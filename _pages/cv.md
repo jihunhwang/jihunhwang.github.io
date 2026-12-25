@@ -2,6 +2,7 @@
 title: CV
 permalink: /cv/
 layout: cv-layout
+main_avatar: true   # keep the regular profile picture here
 toc: true
 toc_sticky: yes
 author_profile: true

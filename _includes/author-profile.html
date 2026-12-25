@@ -7,11 +7,14 @@
 <div itemscope itemtype="http://schema.org/Person">
 
   {% unless page.hide_avatar %}
+  {%- comment -%} Homepage, and pages with `main_avatar: true` (e.g. CV), show `avatar`; every other page shows `avatar_other` (if set) {%- endcomment -%}
+  {%- assign avatar = author.avatar -%}
+  {%- if page.url != "/" and page.main_avatar != true and author.avatar_other -%}{%- assign avatar = author.avatar_other -%}{%- endif %}
   <div class="author__avatar">
-    {% if author.avatar contains "://" %}
-    	<img src="{{ author.avatar }}" alt="{{ author.name }}">
+    {% if avatar contains "://" %}
+    	<img src="{{ avatar }}" alt="{{ author.name }}">
     {% else %}
-    	<img src="{{ author.avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
+    	<img src="{{ avatar | prepend: "/images/" | prepend: base_path }}" class="author__avatar" alt="{{ author.name }}">
     {% endif %}
   </div>
   {% endunless %}

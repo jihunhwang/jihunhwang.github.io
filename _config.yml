@@ -24,7 +24,8 @@ fontawesome: true
 #               Additional customization can be done by editing /_includes/author-profile.html
 author:
   # Biographic information
-  avatar           : "Jimmy_pic_resized.jpg"
+  avatar           : "Jimmy_pic_resized.jpg"          # homepage
+  avatar_other     : "Jimmy-pic-sleepy-ghibli_resized.jpg"  # every other page (pages with `main_avatar: true` keep `avatar`)
   name             : "Jihun Hwang (Jimmy)"
   pronouns         : # example: "she/her"  
   bio              : Anything about computer science, math, and physics # Note: Markdown is allowed
