@@ -67,8 +67,8 @@
     - "Andrew Daniels"
     - "Kathy Daniels"
     - "Yury Kuleshov"
-    - "Yaguang Zhang"
     - "Anne Lucietto"
+    - "Yaguang Zhang"
   # Accepted at more than one venue: one row per venue (badge + that venue's links and abstract), in this order.
   # Each venue takes the same fields a paper does (venue, venue_full, abbr, venue_url, poster, slides, abstract, ...).
   venues:
@@ -86,6 +86,7 @@
       venue_full: "2027 Indiana STEM Education Conference"
       abbr: "INSTEMED"
       venue_url: "https://education.purdue.edu/research/centers-and-institutes/catalyst/indiana-stem-ed-conference/"
+      pdf: "https://docs.lib.purdue.edu/instemed/2027/briefs/10/"
       poster: "https://docs.lib.purdue.edu/sydag/2026/posters/8/"
       poster_venue: "SyDAg"
       abstract:
